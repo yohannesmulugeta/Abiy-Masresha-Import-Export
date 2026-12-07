@@ -1,0 +1,282 @@
+{
+  "export-samples": {
+    "alt": "Open sacks of sesame, green mung beans and unroasted coffee in a representative warehouse",
+    "position": "65% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "export-samples-480.webp",
+        "width": 480
+      },
+      {
+        "file": "export-samples-960.webp",
+        "width": 960
+      },
+      {
+        "file": "export-samples.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "excavator": {
+    "alt": "Yellow tracked excavator at a representative earthworks site",
+    "position": "65% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "excavator-480.webp",
+        "width": 480
+      },
+      {
+        "file": "excavator-960.webp",
+        "width": 960
+      },
+      {
+        "file": "excavator.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "freight-truck": {
+    "alt": "Container truck parked in a representative inland freight yard",
+    "position": "65% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "freight-truck-480.webp",
+        "width": 480
+      },
+      {
+        "file": "freight-truck-960.webp",
+        "width": 960
+      },
+      {
+        "file": "freight-truck.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "oilseeds": {
+    "alt": "Separate sample dishes of sesame, sunflower and pumpkin seeds",
+    "position": "50% 50%",
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "file": "oilseeds-480.webp",
+        "width": 480
+      },
+      {
+        "file": "oilseeds-960.webp",
+        "width": 960
+      },
+      {
+        "file": "oilseeds.webp",
+        "width": 1448
+      }
+    ]
+  },
+  "pulses": {
+    "alt": "Separate sample dishes of green mung, white and red speckled beans",
+    "position": "50% 50%",
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "file": "pulses-480.webp",
+        "width": 480
+      },
+      {
+        "file": "pulses-960.webp",
+        "width": 960
+      },
+      {
+        "file": "pulses.webp",
+        "width": 1448
+      }
+    ]
+  },
+  "spices": {
+    "alt": "Black cumin, fenugreek and turmeric samples in separate dishes",
+    "position": "50% 50%",
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "file": "spices-480.webp",
+        "width": 480
+      },
+      {
+        "file": "spices-960.webp",
+        "width": 960
+      },
+      {
+        "file": "spices.webp",
+        "width": 1448
+      }
+    ]
+  },
+  "sesame-farmer": {
+    "alt": "Farmer examining sesame plants in a representative Ethiopian landscape",
+    "position": "75% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "sesame-farmer-480.webp",
+        "width": 480
+      },
+      {
+        "file": "sesame-farmer-960.webp",
+        "width": 960
+      },
+      {
+        "file": "sesame-farmer.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "quality-inspection": {
+    "alt": "Commodity inspector examining a tray of sesame samples",
+    "position": "70% 45%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "quality-inspection-480.webp",
+        "width": 480
+      },
+      {
+        "file": "quality-inspection-960.webp",
+        "width": 960
+      },
+      {
+        "file": "quality-inspection.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "coffee-sorting": {
+    "alt": "Workers hand-sorting coffee cherries on raised drying beds",
+    "position": "70% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "coffee-sorting-480.webp",
+        "width": 480
+      },
+      {
+        "file": "coffee-sorting-960.webp",
+        "width": 960
+      },
+      {
+        "file": "coffee-sorting.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "export-preparation": {
+    "alt": "Warehouse workers weighing and stitching plain jute sacks for shipment",
+    "position": "70% 45%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "export-preparation-480.webp",
+        "width": 480
+      },
+      {
+        "file": "export-preparation-960.webp",
+        "width": 960
+      },
+      {
+        "file": "export-preparation.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "equipment-inspection": {
+    "alt": "Operator inspecting a parked excavator before work",
+    "position": "75% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "equipment-inspection-480.webp",
+        "width": 480
+      },
+      {
+        "file": "equipment-inspection-960.webp",
+        "width": 960
+      },
+      {
+        "file": "equipment-inspection.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roadwork": {
+    "alt": "Road professionals inspecting an asphalt surface beside a road roller",
+    "position": "75% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "roadwork-480.webp",
+        "width": 480
+      },
+      {
+        "file": "roadwork-960.webp",
+        "width": 960
+      },
+      {
+        "file": "roadwork.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "driver-check": {
+    "alt": "Driver checking a stationary cargo truck before departure",
+    "position": "75% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "driver-check-480.webp",
+        "width": 480
+      },
+      {
+        "file": "driver-check-960.webp",
+        "width": 960
+      },
+      {
+        "file": "driver-check.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "buyer-meeting": {
+    "alt": "Trade professionals discussing sesame, mung and coffee samples with a buyer",
+    "position": "50% 45%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "buyer-meeting-480.webp",
+        "width": 480
+      },
+      {
+        "file": "buyer-meeting-960.webp",
+        "width": 960
+      },
+      {
+        "file": "buyer-meeting.webp",
+        "width": 1600
+      }
+    ]
+  }
+}

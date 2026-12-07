@@ -1,7 +1,7 @@
-import {media} from './media.js';
+import {media,divisionMedia} from './media.js';
 export const base='/Abiy-Masresha-Import-Export/';
 export const url=(p='')=>base+p.replace(/^\/+|\/+$/g,'')+(p?'/':'');
-export const photos={field:media.warehouse.src,coffee:media.coffee.src,construction:media.excavator.src,port:'https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1400&q=85'};
+export const photos={field:divisionMedia['agricultural-exports'].src,coffee:media.coffee.src,construction:divisionMedia['machinery-imports'].src,port:divisionMedia.logistics.src};
 export const categories=[
 ['oilseeds','Oilseeds','Sesame and other oilseed commodities, plus rapeseed meal.'],
 ['pulses','Pulses & beans','Dry beans and pulses for wholesale trade.'],
@@ -44,7 +44,7 @@ export const divisions=[
 {slug:'machinery-rental',title:'Machinery rental',label:'Services',description:'Construction equipment rental inquiries for project and site requirements.',image:photos.construction,details:['Share equipment requirements and site location.','Specify the rental period and anticipated workload.','Confirm transport, operator arrangements and rental terms with the team.']},
 {slug:'construction',title:'Construction services',label:'Services',description:'Construction-related business activities and project support.',image:photos.construction,details:['Describe the project scope and location.','Confirm relevant capabilities and contractor qualifications.','Discuss schedule and commercial arrangements.']},
 {slug:'logistics',title:'Transport & logistics',label:'Services',description:'Dry cargo transportation and transit-related inquiries.',image:photos.port,details:['Provide cargo type, weight and route.','Confirm fleet availability and service coverage.','Discuss timing, documentation and quotation.']}
-];
+].map(d=>({...d,image:divisionMedia[d.slug].src}));
 export const news=[
 {slug:'oilseed-recognition-2026',title:'Oilseed export recognition at ICOPOS 2026',date:'2026-11-24',label:'Recognition',description:'Hagerie TV reported third-place recognition for Gish Mar Business among oilseed export awardees, with reported export earnings of USD 11.63 million.',body:'The recognition was reported in connection with the 15th International Conference on Pulses and Oilseeds in Addis Ababa. The amount is reported oilseed export earnings, not profit or total company turnover. Official award documentation is pending confirmation.',source:'https://hagerie.tv/en/companies-that-generated-130-99-million-from-the-export-of-pulses-and-oilseeds-have-been-recognized/'},
 {slug:'gulfood-2026',title:'Gulfood 2026 exhibitor listing',date:'2026',label:'Exhibition',description:'Abiy Masresha Import & Export was listed in the Gulfood 2026 exhibitor directory.',body:'The directory identifies an international food trade presence. Actual attendance, meeting details and photographs should be confirmed directly.',source:'https://www.gulfood.com/exhibitors/abiy-masresha-import-export'},

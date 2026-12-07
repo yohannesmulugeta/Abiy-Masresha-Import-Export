@@ -1,4 +1,11 @@
 import {createHash} from 'node:crypto';import {existsSync} from 'node:fs';import manifest from './media-manifest.json';
+import generatedManifest from './generated-media.json';
 export const media=Object.fromEntries(Object.entries(manifest).map(([key,[filename,author,license,licenseUrl]])=>{const hash=createHash('md5').update(filename).digest('hex');const remote='https://upload.wikimedia.org/wikipedia/commons/'+hash[0]+'/'+hash.slice(0,2)+'/'+encodeURIComponent(filename);return [key,{key,src:existsSync('public/media/'+key+'.webp')?'/Abiy-Masresha-Import-Export/media/'+key+'.webp':remote,source:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(filename),author,license,licenseUrl}]}));
 const keys={'humera-sesame':'sesame','wollega-sesame':'sesame','hulled-sesame':'sesame','green-mung-beans':'mung','sunflower-seeds':'sunflower','sidamo':'coffee','lekempti':'coffee','djimmah':'coffee','guji':'coffee','honey':'honey'};
 export const productMedia=slug=>media[keys[slug]];
+const mediaBase='/Abiy-Masresha-Import-Export/images/generated/';
+export const generatedMedia=Object.fromEntries(Object.entries(generatedManifest).map(([key,entry])=>[key,{...entry,key,generated:true,src:mediaBase+key+'.webp',srcSet:entry.variants.map(v=>mediaBase+v.file+' '+v.width+'w').join(', ')}]));
+export const categoryMedia={oilseeds:generatedMedia.oilseeds,pulses:generatedMedia.pulses,coffee:generatedMedia['coffee-sorting'],spices:generatedMedia.spices};
+export const divisionMedia={'agricultural-exports':generatedMedia['sesame-farmer'],'machinery-imports':generatedMedia.excavator,'machinery-rental':generatedMedia['equipment-inspection'],construction:generatedMedia.roadwork,logistics:generatedMedia['driver-check']};
+export const machineMedia={excavators:generatedMedia.excavator,trucks:generatedMedia['freight-truck'],rollers:generatedMedia.roadwork};
+export const infoMedia={about:generatedMedia['buyer-meeting'],'about/approach':generatedMedia['buyer-meeting'],quality:generatedMedia['quality-inspection'],'global-markets':generatedMedia['freight-truck']};

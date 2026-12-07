@@ -1,0 +1,11 @@
+---
+import Photo from './Photo.astro';
+import {generatedMedia} from '../media.js';
+import {url} from '../data.js';
+const stories=[
+  {key:'quality-inspection',title:'Care in every sample',text:'Discuss product specifications, sampling and documentation with the export team.',path:'quality'},
+  {key:'coffee-sorting',title:'The work behind coffee',text:'Explore Ethiopian coffee origins and discuss processing and grade requirements.',path:'products/coffee'},
+  {key:'export-preparation',title:'Preparing for the journey',text:'Agree packaging, quantities and shipment arrangements for your order.',path:'businesses/agricultural-exports'}
+];
+---
+<div class="story-gallery">{stories.map(s=><article><Photo src={generatedMedia[s.key].src} credit={generatedMedia[s.key]} alt={generatedMedia[s.key].alt} sizes="(max-width: 640px) 100vw, (max-width: 820px) 50vw, 33vw"/><div class="story-copy"><h3>{s.title}</h3><p>{s.text}</p><a class="under" href={url(s.path)}>Explore more →</a></div></article>)}</div>
