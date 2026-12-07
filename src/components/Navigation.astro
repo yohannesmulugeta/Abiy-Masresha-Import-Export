@@ -1,0 +1,108 @@
+---
+import {url,nav,base} from '../data.js';
+const {path=''}=Astro.props;
+const current=path.replace(/^\/+|\/+$/g,'');
+const matches=(link)=>current===link||current.startsWith(link+'/');
+const descriptions={
+  Company:['Get to know the business','Our background, leadership and approach to agricultural trade and industrial services.','Company overview'],
+  Exports:['From Ethiopian origins','Browse coffee, oilseeds, pulses and spices for international wholesale inquiries.','Explore agricultural exports'],
+  Machinery:['Equipment for your next project','Explore construction machinery and heavy-duty vehicles, then discuss your requirements.','Explore machinery imports'],
+  Services:['Support for demanding work','Find equipment rental, construction support and cargo transportation.','View all businesses'],
+  Resources:['Information for better decisions','Company updates, quality information and practical resources for buyers.','News & exhibitions']
+};
+---
+<script is:inline>document.documentElement.classList.add('js-navigation');</script>
+<header class="site-header">
+  <div class="wrap header">
+    <a class="brand" href={url()} aria-label="Abiy Masresha — home"><img class="company-logo" src={base+'images/abiy-logo.png'} alt="Abiy Masresha" width="180" height="106"/></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-panel" aria-label="Open navigation"><span class="menu-word">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <div id="navigation-panel" class="navigation-shell">
+      <nav class="primary-navigation" aria-label="Main navigation">
+        <a class="nav-top-link" href={url()} aria-current={current===''?'page':undefined}>Home</a>
+        {nav.map(([label,overview,children],i)=>{
+          const [heading,description,cta]=descriptions[label];
+          const active=current===overview||children.some(([,link])=>matches(link));
+          return <details class={'nav-group'+(active?' is-current':'')}>
+            <summary aria-controls={'nav-section-'+i}><span>{label}</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+            <div class="nav-mega" id={'nav-section-'+i}>
+              <div class="nav-intro"><span class="nav-eyebrow">{label}</span><h2>{heading}</h2><p>{description}</p><a href={url(overview)} class="nav-overview" aria-current={current===overview?'page':undefined}>{cta}<span aria-hidden="true">↗</span></a></div>
+              <div class="nav-link-grid">{children.filter(([,link])=>link!==overview).map(([name,link])=><a href={url(link)} aria-current={current===link?'page':undefined}><span>{name}</span><span aria-hidden="true">↗</span></a>)}</div>
+            </div>
+          </details>;
+        })}
+        <a class="nav-top-link" href={url('contact')} aria-current={current==='contact'?'page':undefined}>Contact</a>
+      </nav>
+      <div class="mobile-nav-footer"><a class="button" href={url('request-quote')}>Request a quotation <span aria-hidden="true">↗</span></a><a class="mobile-nav-email" href="mailto:info@abiymasresha-gishmar.com">info@abiymasresha-gishmar.com</a><span>Addis Ababa, Ethiopia</span></div>
+    </div>
+    <a class="button header-cta" href={url('request-quote')} aria-current={current==='request-quote'?'page':undefined}>Request a quote <span aria-hidden="true">↗</span></a>
+  </div>
+  <button class="navigation-backdrop" type="button" tabindex="-1" aria-label="Close navigation" hidden></button>
+</header>
+<script>
+const header=document.querySelector<HTMLElement>('.site-header');
+const button=header?.querySelector<HTMLButtonElement>('.menu-toggle');
+const panel=header?.querySelector<HTMLElement>('.navigation-shell');
+const backdrop=header?.querySelector<HTMLButtonElement>('.navigation-backdrop');
+const groups=[...header?.querySelectorAll<HTMLDetailsElement>('.nav-group')||[]];
+const mobile=matchMedia('(max-width: 1100px)');
+const background=[...document.querySelectorAll<HTMLElement>('.utility,main,.contactband,footer')];
+const previousInert=new Map<HTMLElement,boolean>();
+const closeGroups=()=>groups.forEach(group=>group.open=false);
+function positionPanel(){if(header)header.style.setProperty('--navigation-top',Math.ceil(header.getBoundingClientRect().bottom)+'px');}
+function setMobileMenu(open:boolean,restoreFocus=false){
+  open=open&&mobile.matches;
+  positionPanel();
+  button?.setAttribute('aria-expanded',String(open));
+  button?.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  panel?.classList.toggle('is-open',open);
+  if(backdrop)backdrop.hidden=!open;
+  document.documentElement.classList.toggle('navigation-open',open);
+  background.forEach(element=>{
+    if(open){if(!previousInert.has(element))previousInert.set(element,element.inert);element.inert=true;}
+    else if(previousInert.has(element)){element.inert=previousInert.get(element)||false;previousInert.delete(element);}
+  });
+  if(!open)closeGroups();
+  if(open)panel?.querySelector<HTMLElement>('a')?.focus();
+  else if(restoreFocus)button?.focus();
+}
+button?.addEventListener('click',()=>setMobileMenu(button.getAttribute('aria-expanded')!=='true'));
+backdrop?.addEventListener('click',()=>setMobileMenu(false,true));
+groups.forEach(group=>{
+  group.addEventListener('toggle',()=>{if(group.open)groups.filter(other=>other!==group).forEach(other=>other.open=false);});
+  group.addEventListener('focusout',event=>{if(!mobile.matches&&event.relatedTarget instanceof Node&&!group.contains(event.relatedTarget))group.open=false;});
+  group.querySelector('summary')?.addEventListener('keydown',event=>{
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();closeGroups();group.open=true;
+      const links=[...group.querySelectorAll<HTMLAnchorElement>('.nav-mega a')];
+      (event.key==='ArrowDown'?links[0]:links[links.length-1])?.focus();
+    }
+  });
+  group.querySelector('.nav-mega')?.addEventListener('keydown',(event:KeyboardEvent)=>{
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+    const links=[...group.querySelectorAll<HTMLAnchorElement>('.nav-mega a')];
+    const index=links.indexOf(document.activeElement as HTMLAnchorElement);if(index<0)return;
+    event.preventDefault();
+    const next=event.key==='Home'?0:event.key==='End'?links.length-1:(index+(event.key==='ArrowDown'?1:-1)+links.length)%links.length;
+    links[next]?.focus();
+  });
+});
+document.addEventListener('click',event=>{if(event.target instanceof Node&&!header?.contains(event.target))closeGroups();});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    const opened=groups.find(group=>group.open);
+    if(opened){event.preventDefault();opened.open=false;opened.querySelector<HTMLElement>('summary')?.focus();}
+    else if(button?.getAttribute('aria-expanded')==='true'){event.preventDefault();setMobileMenu(false,true);}
+  }
+  if(event.key==='Tab'&&mobile.matches&&button?.getAttribute('aria-expanded')==='true'&&header){
+    const focusable=[...header.querySelectorAll<HTMLElement>('a,button,summary')].filter(element=>element.tabIndex>=0&&element.getClientRects().length&&!element.closest('[hidden]'));
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+  }
+});
+panel?.addEventListener('click',event=>{if(event.target instanceof Element&&event.target.closest('a'))setMobileMenu(false);});
+mobile.addEventListener('change',()=>setMobileMenu(false));
+window.addEventListener('resize',positionPanel,{passive:true});
+window.addEventListener('pageshow',()=>setMobileMenu(false));
+window.addEventListener('pagehide',()=>setMobileMenu(false));
+</script>
