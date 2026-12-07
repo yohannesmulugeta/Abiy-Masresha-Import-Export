@@ -2,6 +2,8 @@
 import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import StoryGallery from '../components/StoryGallery.astro';
+import BusinessPortfolio from '../components/BusinessPortfolio.astro';
+import '../homepage.css';
 import {media,productMedia,generatedMedia,categoryMedia,divisionMedia,machineMedia,infoMedia} from '../media.js';
 import {url,photos,products,categories,machinery,divisions,news,infoPages} from '../data.js';
 export function getStaticPaths(){
@@ -32,7 +34,7 @@ const quote=(item)=>url('request-quote')+'?item='+encodeURIComponent(item);
 <section class={"wrap section pagebody page-"+p.type}>
 {pageImage&&<Photo src={pageImage.src} credit={pageImage} alt={pageImage.alt} eager sizes="(max-width: 820px) 100vw, 90vw" class="page-story-image"/>}
 {p.type==='info'&&<div class="detailgrid"><div class="articlebody">{p.sections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}</div><aside><h3>Explore more</h3>{(p.links||[['Company profile','about'],['Our businesses','businesses'],['Contact','contact']]).map(([label,link])=><a href={url(link)}>{label} →</a>)}</aside></div>}
-{p.type==='divisions'&&<div class="divisionfeature">{divisions.map(d=><article><Photo src={d.image} credit={divisionMedia[d.slug]} alt={divisionMedia[d.slug].alt}/><p class="kicker">{d.label}</p><h3><a href={url('businesses/'+d.slug)}>{d.title} ↗</a></h3><p>{d.description}</p></article>)}</div>}
+{p.type==='divisions'&&<BusinessPortfolio/>}
 {p.type==='division'&&<><div class="detailgrid"><div><Photo src={p.image} credit={divisionMedia[p.slug]} alt={divisionMedia[p.slug].alt} eager/><h2>Discuss your requirements</h2><ol class="steps">{p.details.map(d=><li>{d}</li>)}</ol></div><aside><h3>Business inquiries</h3><p>Tell our team about your product, equipment or service requirements.</p><a class="button" href={quote(p.title)}>Request a quotation ↗</a>{p.links?.map(([label,link])=><a href={url(link)}>{label} →</a>)}</aside></div></>}
 {p.type==='division'&&p.slug==='agricultural-exports'&&<section class="division-stories"><p class="kicker">PEOPLE &amp; PROCESS</p><h2>From origin to shipment.</h2><StoryGallery/></section>}
 {p.type==='catalogue'&&<><div class="filters"><a href={url('products')}>All products</a>{categories.map(c=><a class={p.category===c[0]?'active':''} href={url('products/'+c[0])}>{c[1]}</a>)}</div><label class="searchlabel" for="search">Search catalogue</label><input id="search" type="search" placeholder="Search by product or origin…"/><p id="count" aria-live="polite">{list.length} products</p><div class="catalogue">{list.map((item,i)=><article data-product={item.title+' '+item.description+' '+item.origin}>{productMedia(item.slug)?<Photo src={productMedia(item.slug).src} credit={productMedia(item.slug)} alt={item.title+" representative commodity photograph"}/>:<div class="product-placeholder"><span>{categories.find(c=>c[0]===item.category)?.[1]}</span></div>}<div class="product-card-copy"><span class="kicker">{categories.find(c=>c[0]===item.category)?.[1]} / {String(i+1).padStart(2,'0')}</span><h2><a href={url(item.path)}>{item.title}</a></h2><p>{item.description}</p>{item.origin&&<span class="origin">{item.origin}</span>}<a class="under" href={url(item.path)}>Product details →</a></div></article>)}</div><p id="empty" hidden>No matching products. Try a different search.</p></>}

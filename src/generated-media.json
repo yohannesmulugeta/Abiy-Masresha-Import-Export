@@ -278,5 +278,25 @@
         "width": 1600
       }
     ]
+  },
+  "export-dispatch": {
+    "alt": "Forklift operator preparing agricultural sacks for dispatch beside a cargo truck",
+    "position": "68% 50%",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "file": "export-dispatch-480.webp",
+        "width": 480
+      },
+      {
+        "file": "export-dispatch-960.webp",
+        "width": 960
+      },
+      {
+        "file": "export-dispatch.webp",
+        "width": 1600
+      }
+    ]
   }
 }

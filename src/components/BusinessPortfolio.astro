@@ -1,0 +1,17 @@
+---
+import {divisions,url} from '../data.js';
+import {divisionMedia} from '../media.js';
+import Photo from './Photo.astro';
+const descriptions={
+ 'agricultural-exports':'Coffee, sesame, pulses and spices for international wholesale trade.',
+ 'machinery-imports':'Construction equipment and heavy-duty vehicles for Ethiopian businesses.',
+ 'machinery-rental':'Equipment rental for your site, schedule and project requirements.',
+ construction:'Construction services and practical project support.',
+ logistics:'Dry cargo transportation and logistics for your business.'
+};
+const actions={'agricultural-exports':'Explore exports','machinery-imports':'Explore machinery','machinery-rental':'Explore rental',construction:'Explore construction',logistics:'Explore logistics'};
+---
+<div class="business-portfolio">{divisions.map((d,i)=><a class={'business-card'+(i<2?' business-card-featured':'')} href={url('businesses/'+d.slug)} aria-labelledby={'business-title-'+d.slug}>
+ <div class="business-card-image"><Photo src={divisionMedia[d.slug].src} credit={divisionMedia[d.slug]} alt={divisionMedia[d.slug].alt} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 50vw"/><span class="business-card-number" aria-hidden="true">0{i+1}</span><span class="business-card-label">{d.label}</span></div>
+ <div class="business-card-content"><h3 id={'business-title-'+d.slug}>{d.title}</h3><p>{descriptions[d.slug]}</p><div class="business-card-action"><span>{actions[d.slug]}</span><span class="business-card-arrow" aria-hidden="true">↗</span></div></div>
+</a>)}</div>

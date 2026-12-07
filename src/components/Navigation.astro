@@ -48,6 +48,8 @@ const mobile=matchMedia('(max-width: 1100px)');
 const background=[...document.querySelectorAll<HTMLElement>('.utility,main,.contactband,footer')];
 const previousInert=new Map<HTMLElement,boolean>();
 const closeGroups=()=>groups.forEach(group=>group.open=false);
+const hoverEnabled=matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)');
+let hoverTimer:ReturnType<typeof setTimeout>;
 function positionPanel(){if(header)header.style.setProperty('--navigation-top',Math.ceil(header.getBoundingClientRect().bottom)+'px');}
 function setMobileMenu(open:boolean,restoreFocus=false){
   open=open&&mobile.matches;
@@ -68,6 +70,8 @@ function setMobileMenu(open:boolean,restoreFocus=false){
 button?.addEventListener('click',()=>setMobileMenu(button.getAttribute('aria-expanded')!=='true'));
 backdrop?.addEventListener('click',()=>setMobileMenu(false,true));
 groups.forEach(group=>{
+  group.addEventListener('pointerenter',()=>{if(!hoverEnabled.matches)return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{groups.filter(other=>other!==group).forEach(other=>other.open=false);group.open=true;},90);});
+  group.addEventListener('pointerleave',()=>{if(!hoverEnabled.matches)return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(!group.contains(document.activeElement))group.open=false;},220);});
   group.addEventListener('toggle',()=>{if(group.open)groups.filter(other=>other!==group).forEach(other=>other.open=false);});
   group.addEventListener('focusout',event=>{if(!mobile.matches&&event.relatedTarget instanceof Node&&!group.contains(event.relatedTarget))group.open=false;});
   group.querySelector('summary')?.addEventListener('keydown',event=>{
