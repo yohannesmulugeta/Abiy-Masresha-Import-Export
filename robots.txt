@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://yohannesmulugeta.github.io/Abiy-Masresha-Import-Export/sitemap.xml

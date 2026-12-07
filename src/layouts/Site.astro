@@ -1,0 +1,19 @@
+---
+import {url,nav} from '../data.js';
+import '../styles.css';
+const {title='Gish Mar Business',description='Abiy Masresha Import & Export — agricultural commodities and industrial services in Ethiopia.',path=''}=Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} | Gish Mar Business</title><meta name="description" content={description}/><meta name="robots" content="noindex,follow"/><meta property="og:title" content={title+' | Gish Mar Business'}/><meta property="og:description" content={description}/><link rel="canonical" href={'https://yohannesmulugeta.github.io'+url(path)}/></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="utility"><div class="wrap"><span>Addis Ababa, Ethiopia</span><div><a href={url('careers')}>Careers</a><a href={url('downloads')}>Resources</a><span>EN</span></div></div></div>
+<header><div class="wrap header"><a class="brand" href={url()}><span class="mark">GM</span><span><strong>GISH MAR</strong><small>BUSINESS</small></span></a><button class="mobile" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button><nav id="navigation" aria-label="Main navigation"><a href={url()}>Home</a>{nav.map(([label,p,children])=>children.length?<details><summary>{label} <span>⌄</span></summary><div class="dropdown"><a class="overview" href={url(p)}>Overview →</a>{children.map(([name,link])=><a href={url(link)}>{name}</a>)}</div></details>:<a href={url(p)}>{label}</a>)}<a href={url('contact')}>Contact</a></nav><a class="button header-cta" href={url('request-quote')}>Request a quote <span>↗</span></a></div></header>
+<main id="main"><slot/></main>
+<section class="contactband"><div class="wrap"><div><p class="kicker">BUSINESS INQUIRIES</p><h2>Let's discuss your requirements.</h2></div><a class="button light" href={url('request-quote')}>Request a quotation ↗</a></div></section>
+<footer><div class="wrap footergrid"><div><a class="brand" href={url()}><span class="mark">GM</span><span><strong>GISH MAR</strong><small>BUSINESS</small></span></a><p>Abiy Masresha Import & Export<br/>Addis Ababa, Ethiopia</p><a href="mailto:info@abiymasresha-gishmar.com">info@abiymasresha-gishmar.com</a></div><div><h3>Company</h3><a href={url('about')}>About us</a><a href={url('about/history')}>History</a><a href={url('achievements')}>Achievements</a><a href={url('news')}>News & media</a></div><div><h3>Businesses</h3><a href={url('businesses/agricultural-exports')}>Agricultural exports</a><a href={url('businesses/machinery-imports')}>Machinery imports</a><a href={url('businesses/machinery-rental')}>Equipment rental</a><a href={url('businesses/logistics')}>Logistics</a></div><div><h3>Resources</h3><a href={url('products')}>Products</a><a href={url('quality')}>Quality information</a><a href={url('faq')}>FAQ</a><a href={url('contact')}>Contact</a></div></div><div class="wrap footnote"><span>© {new Date().getFullYear()} Gish Mar Business · Redesign preview</span><a href={url('privacy')}>Privacy</a></div></footer>
+<script>
+const button=document.querySelector<HTMLButtonElement>('.mobile');const nav=document.getElementById('navigation');
+button?.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));nav?.classList.toggle('open',open);});
+const menus=[...document.querySelectorAll<HTMLDetailsElement>('nav details')];menus.forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)menus.filter(other=>other!==menu).forEach(other=>other.open=false);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menus.forEach(m=>m.open=false);nav?.classList.remove('open');button?.setAttribute('aria-expanded','false');}});
+document.addEventListener('click',e=>{if(e.target instanceof Node&&!nav?.contains(e.target))menus.forEach(m=>m.open=false);});
+</script></body></html>

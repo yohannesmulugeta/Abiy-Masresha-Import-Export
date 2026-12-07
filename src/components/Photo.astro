@@ -1,0 +1,5 @@
+---
+const {src,alt,caption='Illustrative industry photography',class:cls=''}=Astro.props;
+---
+<figure class={'photo '+cls}><img src={src} alt={alt} loading="lazy" decoding="async"/><figcaption>{caption}</figcaption></figure>
+<script>document.querySelectorAll<HTMLImageElement>('.photo img').forEach(img=>{const fallback=()=>{img.closest('figure')?.classList.add('image-unavailable');};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});</script>
