@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import {url,nav,base} from '../data.js';
 const {path=''}=Astro.props;
 const current=path.replace(/^\/+|\/+$/g,'');
@@ -25,16 +26,16 @@ const descriptions={
           return <details class={'nav-group'+(active?' is-current':'')}>
             <summary aria-controls={'nav-section-'+i}><span>{label}</span><span class="nav-chevron" aria-hidden="true"></span></summary>
             <div class="nav-mega" id={'nav-section-'+i}>
-              <div class="nav-intro"><span class="nav-eyebrow">{label}</span><h2>{heading}</h2><p>{description}</p><a href={url(overview)} class="nav-overview" aria-current={current===overview?'page':undefined}>{cta}<span aria-hidden="true">↗</span></a></div>
-              <div class="nav-link-grid">{children.filter(([,link])=>link!==overview).map(([name,link])=><a href={url(link)} aria-current={current===link?'page':undefined}><span>{name}</span><span aria-hidden="true">↗</span></a>)}</div>
+              <div class="nav-intro"><span class="nav-eyebrow">{label}</span><h2>{heading}</h2><p>{description}</p><a href={url(overview)} class="nav-overview" aria-current={current===overview?'page':undefined}>{cta}<Icon name="arrow-up-right"/></a></div>
+              <div class="nav-link-grid">{children.filter(([,link])=>link!==overview).map(([name,link])=><a href={url(link)} aria-current={current===link?'page':undefined}><span>{name}</span><Icon name="arrow-up-right"/></a>)}</div>
             </div>
           </details>;
         })}
         <a class="nav-top-link" href={url('contact')} aria-current={current==='contact'?'page':undefined}>Contact</a>
       </nav>
-      <div class="mobile-nav-footer"><a class="button" href={url('request-quote')}>Request a quotation <span aria-hidden="true">↗</span></a><a class="mobile-nav-email" href="mailto:info@abiymasresha-gishmar.com">info@abiymasresha-gishmar.com</a><span>Addis Ababa, Ethiopia</span></div>
+      <div class="mobile-nav-footer"><a class="button" href={url('request-quote')}>Request a quotation <Icon name="arrow-up-right"/></a><a class="mobile-nav-email" href="mailto:info@abiymasresha-gishmar.com">info@abiymasresha-gishmar.com</a><span>Addis Ababa, Ethiopia</span></div>
     </div>
-    <a class="button header-cta" href={url('request-quote')} aria-current={current==='request-quote'?'page':undefined}>Request a quote <span aria-hidden="true">↗</span></a>
+    <a class="button header-cta" href={url('request-quote')} aria-current={current==='request-quote'?'page':undefined}>Request a quote <Icon name="arrow-up-right"/></a>
   </div>
   <button class="navigation-backdrop" type="button" tabindex="-1" aria-label="Close navigation" hidden></button>
 </header>

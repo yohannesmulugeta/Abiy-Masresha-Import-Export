@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import {generatedMedia} from '../media.js';
 import {url} from '../data.js';
@@ -15,12 +16,12 @@ const frames=[{slide:slides[2],index:2,clone:true},...slides.map((slide,index)=>
  {frames.map(({slide:s,index,clone})=><div class="carousel-frame" data-index={index} data-clone={clone?'true':undefined} role="group" aria-roledescription="slide" aria-label={(index+1)+' of 3 — '+s.label} aria-hidden={clone||index!==0?'true':undefined} inert={clone||index!==0}>
    <Photo src={s.image.src} credit={s.image} alt={s.image.alt} eager={!clone&&index===0} sizes="100vw"/>
    <div class="carousel-shade"></div>
-   <div class="wrap carousel-frame-inner"><div class="carousel-copy"><div class="hero-label"><span></span> ABIY MASRESHA IMPORT &amp; EXPORT</div><h2>{s.headline[0]}<br/>{s.headline[1]}</h2><p>{s.text}</p><div class="carousel-actions"><a class="button" href={url(s.path)}>{s.cta}<span aria-hidden="true">↗</span></a><a class="hero-link" href={url('about')}>Company profile <span aria-hidden="true">→</span></a></div></div></div>
+   <div class="wrap carousel-frame-inner"><div class="carousel-copy"><div class="hero-label"><span></span> ABIY MASRESHA IMPORT &amp; EXPORT</div><h2>{s.headline[0]}<br/>{s.headline[1]}</h2><p>{s.text}</p><div class="carousel-actions"><a class="button" href={url(s.path)}>{s.cta}<Icon name="arrow-up-right"/></a><a class="hero-link" href={url('about')}>Company profile <span aria-hidden="true">→</span></a></div></div></div>
  </div>)}
  </div>
  <div class="wrap carousel-navigation">
   <div class="carousel-tabs" role="group" aria-label="Select a business highlight">{slides.map((s,i)=><button class="carousel-tab" type="button" data-target={i} aria-pressed={i===0}><small>0{i+1}</small><span>{s.label}</span></button>)}</div>
-  <div class="carousel-controls"><span class="carousel-counter" aria-hidden="true"><span data-current>01</span><span> / 03</span></span><div class="carousel-button-group"><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" class="carousel-play" aria-label="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
+  <div class="carousel-controls"><span class="carousel-counter" aria-hidden="true"><span data-current>01</span><span> / 03</span></span><div class="carousel-button-group"><button type="button" data-step="-1" aria-label="Previous slide"><Icon name="left"/></button><button type="button" class="carousel-play" aria-label="Pause slideshow"><Icon name="pause"/></button><button type="button" data-step="1" aria-label="Next slide"><Icon name="right"/></button></div></div>
  </div>
  <div class="carousel-progress" aria-hidden="true"><span></span></div>
  <span class="carousel-announcement visually-hidden" aria-live="polite" aria-atomic="true"></span>
@@ -44,7 +45,7 @@ if(hero){
  function schedule(){
   stopTimer();
   play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
-  play.querySelector('span')!.textContent=playing?'Ⅱ':'▶';
+  play.querySelector('path')!.setAttribute('d',playing?'M9 5v14M15 5v14':'m8 5 11 7-11 7Z');
   hero!.dataset.playing=String(playing);
   if(!playing||reasons.size)return;
   progress=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:6000,fill:'forwards'});
