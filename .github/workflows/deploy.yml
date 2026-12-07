@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Prepare licensed local photographs
+        run: node scripts/prepare-media.mjs
       - run: npm run build
       - name: Validate generated pages and internal links
         run: node scripts/check-build.mjs

@@ -1,11 +1,7 @@
+import {media} from './media.js';
 export const base='/Abiy-Masresha-Import-Export/';
 export const url=(p='')=>base+p.replace(/^\/+|\/+$/g,'')+(p?'/':'');
-export const photos={
-field:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85',
-coffee:'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85',
-construction:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85',
-port:'https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1400&q=85'
-};
+export const photos={field:media.warehouse.src,coffee:media.coffee.src,construction:media.excavator.src,port:'https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1400&q=85'};
 export const categories=[
 ['oilseeds','Oilseeds','Sesame and other oilseed commodities, plus rapeseed meal.'],
 ['pulses','Pulses & beans','Dry beans and pulses for wholesale trade.'],
@@ -55,7 +51,7 @@ export const news=[
 {slug:'mintex-2025',title:'MINTEX Ethiopia 2025 announcement',date:'2025',label:'Exhibition',description:'The company publicly announced planned participation in MINTEX Ethiopia 2025.',body:'The event provides context for the industrial machinery business. Attendance and exhibition photographs are subject to confirmation.',source:'https://www.linkedin.com/company/abiy-masresha-import-export'},
 {slug:'eposea-membership',title:'Pulses and oilseeds industry membership',date:'',label:'Industry',description:'The business is listed in the Ethiopian Pulses and Oilseeds Exporters Association member directory.',body:'The directory is a public reference for the company’s participation in the agricultural export industry.',source:'https://www.eposea.org/node/159'}
 ];
-export const nav=[['About','about',[['Company profile','about'],['History','about/history'],['Leadership','about/leadership'],['Business approach','about/approach'],['Achievements','achievements']]],['Businesses','businesses',divisions.map(d=>[d.title,'businesses/'+d.slug])],['Products','products',[...categories.map(c=>[c[1],'products/'+c[0]]),['Machinery catalogue','machinery']]],['Global markets','global-markets',[]],['News & media','news',[]]];
+export const nav=[['Company','about',[['Company profile','about'],['History','about/history'],['Leadership','about/leadership'],['Business approach','about/approach'],['Achievements','achievements'],['Global markets','global-markets']]],['Exports','businesses/agricultural-exports',[['Agricultural exports','businesses/agricultural-exports'],...categories.map(c=>[c[1],'products/'+c[0]]),['All products','products']]],['Imports','businesses/machinery-imports',[['Machinery imports','businesses/machinery-imports'],...machinery.map(m=>[m.title,m.path]),['Machinery catalogue','machinery']]],['Services','businesses',divisions.slice(2).map(d=>[d.title,'businesses/'+d.slug])],['Media','news',[['News & exhibitions','news'],['Achievements','achievements']]]];
 export const infoPages=[
 {path:'about',title:'About Gish Mar Business',kicker:'Company profile',intro:'Abiy Masresha Import & Export, operating as Gish Mar Business, is an Ethiopian business engaged in agricultural trade and industrial services.',sections:[['Our background','The existing company profile describes establishment in 2012/2013 and privately owned operations. Machinery rental, import and export were among the initial activities.'],['Our business today','The published business portfolio covers agricultural commodities, machinery, construction, transit and dry cargo transportation.']],links:[['Our history','about/history'],['Leadership','about/leadership'],['Business approach','about/approach'],['Achievements','achievements']]},
 {path:'about/history',title:'Our history',kicker:'Company',intro:'From machinery rental and international trade to a diversified Ethiopian business.',sections:[['2012–2013 · Establishment','The company’s public profile places its establishment in 2012/2013.'],['Business expansion','Activities expanded to construction, transit and dry cargo transportation; exact dates are not confirmed.'],['2025 · Industrial exhibition','Public announcement of planned MINTEX participation.'],['2026 · International trade','Gulfood exhibitor listing and reported oilseed export recognition.']]},

@@ -1,5 +1,5 @@
 ---
-const {src,alt,caption='Illustrative industry photography',class:cls=''}=Astro.props;
+const {src,alt,credit,caption='Illustrative photograph · not company property',class:cls='',eager=false}=Astro.props;
 ---
-<figure class={'photo '+cls}><img src={src} alt={alt} loading="lazy" decoding="async"/><figcaption>{caption}</figcaption></figure>
+<figure class={'photo '+cls}><img src={src} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/><figcaption>{credit?<><a href={credit.source}>{credit.author}</a> · <a href={credit.licenseUrl}>{credit.license}</a> · illustrative</>:caption}</figcaption></figure>
 <script>document.querySelectorAll<HTMLImageElement>('.photo img').forEach(img=>{const fallback=()=>{img.closest('figure')?.classList.add('image-unavailable');};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});</script>
